@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { PlayCircle, Trophy, Clapperboard, Check, Sparkles } from "lucide-react"
 import { getWhatsAppLink } from "@/utils/whatsapp-link"
@@ -9,6 +10,7 @@ const plans = [
     id: "nuplin",
     name: "NUPLIN Flex",
     icon: PlayCircle,
+    logo: { src: "/images/logo-nuplin.png", alt: "Logo de NUPLIN" },
     tagline: "Canales en vivo + contenido a la carta",
     accent: "raicesBlue",
     featured: true,
@@ -23,6 +25,7 @@ const plans = [
     id: "dgo",
     name: "DGO Flex",
     icon: Trophy,
+    logo: { src: "/images/logo-dgo.png", alt: "Logo de DGO" },
     tagline: "Lo mejor de DIRECTV GO y el deporte",
     accent: "raicesRed",
     featured: false,
@@ -91,13 +94,26 @@ export function StreamingPlans() {
                   </span>
                 )}
 
-                <div
-                  className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${
-                    isBlue ? "bg-raicesBlue/10" : "bg-raicesRed/10"
-                  }`}
-                >
-                  <Icon className={`h-6 w-6 ${isBlue ? "text-raicesBlue" : "text-raicesRed"}`} />
-                </div>
+                {plan.logo ? (
+                  <div className="mb-4 h-20 w-20 overflow-hidden rounded-2xl ring-1 ring-white/10">
+                    <Image
+                      src={plan.logo.src}
+                      alt={plan.logo.alt}
+                      width={512}
+                      height={512}
+                      sizes="80px"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${
+                      isBlue ? "bg-raicesBlue/10" : "bg-raicesRed/10"
+                    }`}
+                  >
+                    <Icon className={`h-6 w-6 ${isBlue ? "text-raicesBlue" : "text-raicesRed"}`} />
+                  </div>
+                )}
 
                 <h3 className="font-heading text-xl font-bold text-white">{plan.name}</h3>
                 <p className="mt-1 text-sm text-white/60">{plan.tagline}</p>

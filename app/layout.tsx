@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Montserrat, Poppins } from "next/font/google"
+import Script from "next/script"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { WhatsAppButton } from "@/components/whatsapp-button"
@@ -38,9 +39,9 @@ export default function RootLayout({
     <html lang="es" suppressHydrationWarning className="bg-[#0a1024]">
       <head>
         <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-        <script src="https://checkout.wompi.co/widget.js" />
       </head>
       <body className={`${montserrat.variable} ${poppins.variable} font-body`}>
+        <Script src="https://checkout.wompi.co/widget.js" strategy="afterInteractive" />
         <ThemeProvider 
           attribute="class" 
           defaultTheme="light" 
